@@ -1,0 +1,33 @@
+name: Prueba
+on:
+  workflow_dispatch:
+    inputs:
+      casos: { description: "Lista de casos", required: true, default: "[0]" }
+permissions:
+  contents: write
+jobs:
+  caso:
+    if: github.actor == github.repository_owner
+    strategy:
+      fail-fast: false
+      matrix:
+        n: ${{ fromJSON(inputs.casos) }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      N: ${{ matrix.n }}
+    steps:
+      - shell: pwsh
+        run: |
+          gh release download prueba -p kit.zip
+          Expand-Archive kit.zip .
+          ./traer.ps1 $env:N
+      - shell: pwsh
+        run: python -u caso.py $env:N
+      - if: always()
+        shell: pwsh
+        run: |
+          Compress-Archive salida "salida_$env:N.zip" -Force
+          gh release upload prueba "salida_$env:N.zip" --clobber
