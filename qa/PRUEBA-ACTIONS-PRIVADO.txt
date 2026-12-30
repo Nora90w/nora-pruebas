@@ -1,0 +1,2 @@
+Prueba controlada de GitHub Actions en repositorio privado.
+Sin secretos ni codigo del constructor.
