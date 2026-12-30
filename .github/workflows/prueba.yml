@@ -1,33 +1,24 @@
-name: Prueba
+name: NORA OS 11 - QA estatica
 on:
+  push:
+    paths:
+      - 'constructor/**'
+      - 'qa/**'
+      - '.github/workflows/prueba.yml'
+      - 'LEEME.md'
+  pull_request:
   workflow_dispatch:
-    inputs:
-      casos: { description: "Lista de casos", required: true, default: "[0]" }
+
 permissions:
-  contents: write
+  contents: read
+
 jobs:
-  caso:
-    if: github.actor == github.repository_owner
-    strategy:
-      fail-fast: false
-      matrix:
-        n: ${{ fromJSON(inputs.casos) }}
+  validacion:
     runs-on: windows-latest
-    timeout-minutes: 90
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
-      N: ${{ matrix.n }}
+    timeout-minutes: 10
     steps:
-      - shell: pwsh
-        run: |
-          gh release download prueba -p kit.zip
-          Expand-Archive kit.zip .
-          ./traer.ps1 $env:N
-      - shell: pwsh
-        run: python -u caso.py $env:N
-      - if: always()
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+      - name: Validar constructor y reglas
         shell: pwsh
-        run: |
-          Compress-Archive salida "salida_$env:N.zip" -Force
-          gh release upload prueba "salida_$env:N.zip" --clobber
+        run: ./qa/validate.ps1
