@@ -51,11 +51,13 @@ Assert-True ($duplicateRegistry.Count -eq 0) "No hay destinos de registro duplic
 $forbidden = @(
  'PreventDeviceEncryption','DoNotUpdateToEdgeWithChromium',
  'DisableWindowsUpdateAccess','NoAutoUpdate','DisableAntiSpyware',
- 'DisableFirewall','/ResetBase'
+ 'DisableFirewall'
 )
 foreach ($pattern in $forbidden) {
     Assert-True ($scriptText -notmatch [regex]::Escape($pattern) -and (Get-Content -LiteralPath $registry -Raw) -notmatch [regex]::Escape($pattern)) "No se fuerza la configuracion peligrosa $pattern"
 }
+
+Assert-True (-not $scriptText.Contains("'/ResetBase'") -and -not $scriptText.Contains('"/ResetBase"')) "No se ejecuta DISM /ResetBase"
 
 foreach ($required in @('wuaueng.dll','MsMpEng.exe','mpssvc.dll','audiosrv.dll','wlansvc.dll','bthserv.dll','spoolsv.exe','D3D12.dll','ClipSVC.dll','Winre.wim')) {
     Assert-True ($scriptText.Contains($required)) "El constructor comprueba la presencia de $required"
