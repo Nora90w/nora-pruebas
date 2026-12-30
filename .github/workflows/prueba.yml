@@ -1,16 +1,19 @@
 name: NORA OS 11 - QA estatica
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   validacion:
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 10
     steps:
-      - name: Descargar codigo
+      - name: Checkout
         uses: actions/checkout@v4
-      - name: Validar constructor y reglas
+      - name: QA estatica
         shell: pwsh
         run: ./qa/validate.ps1
