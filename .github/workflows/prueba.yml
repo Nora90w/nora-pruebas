@@ -11,7 +11,7 @@ permissions:
 jobs:
   validacion:
     if: github.actor == github.repository_owner
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Descargar codigo
