@@ -1,0 +1,21 @@
+name: NORA OS 11 - Diagnostico gratuito de Actions
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirmar runner gratuito
+        run: |
+          echo "NORA OS 11 - diagnostico de GitHub Actions"
+          echo "Runner iniciado correctamente"
+          echo "No se descargan dependencias ni se usan secretos"
+          echo "Sistema: $RUNNER_OS"
+          echo "Arquitectura: $RUNNER_ARCH"
