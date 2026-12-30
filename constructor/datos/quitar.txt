@@ -1,0 +1,64 @@
+﻿# Lo que se quita de la imagen. Una regla por linea; "#" = comentario.
+# APP = aplicacion que viene para cada usuario   CAP = caracteristica opcional   FUN = funcion de Windows
+# Lo que no aparece aqui se queda: Defender, Windows Update, audio, red, Bluetooth, impresoras, escaner, Hello, recuperacion y apps utiles (Camara, Fotos, Paint, OneNote, Outlook, Notas, Grabadora, Alarmas y Asistencia rapida).
+APP|Microsoft.WindowsStore
+APP|Microsoft.549981C3F5F10
+APP|Microsoft.BingNews
+APP|Microsoft.BingWeather
+APP|Microsoft.GetHelp
+APP|Microsoft.Getstarted
+APP|Microsoft.Microsoft3DViewer
+
+APP|Microsoft.MicrosoftSolitaireCollection
+
+APP|Microsoft.MixedReality.Portal
+
+
+
+APP|Microsoft.People
+APP|Microsoft.SkypeApp
+APP|Microsoft.Todos
+APP|Microsoft.Wallet
+APP|Microsoft.Windows.DevHome
+
+
+
+
+APP|Microsoft.WindowsFeedbackHub
+APP|Microsoft.WindowsMaps
+
+APP|Microsoft.Xbox.TCUI
+APP|Microsoft.XboxApp
+APP|Microsoft.XboxGameOverlay
+APP|Microsoft.XboxGamingOverlay
+APP|Microsoft.XboxSpeechToTextOverlay
+APP|Microsoft.YourPhone
+APP|Microsoft.ZuneMusic
+APP|Microsoft.ZuneVideo
+APP|MicrosoftTeams
+
+APP|Clipchamp.Clipchamp
+CAP|App.StepsRecorder
+
+CAP|Browser.InternetExplorer
+CAP|MathRecognizer
+CAP|Microsoft.Windows.WordPad
+
+CAP|XPS.Viewer
+FUN|WorkFolders-Client
+
+# Solo de Windows 11
+APP|Microsoft.BingSearch
+APP|Microsoft.Copilot
+APP|Microsoft.GamingApp
+
+APP|Microsoft.PowerAutomateDesktop
+APP|MSTeams
+APP|MicrosoftWindows.Client.WebExperience
+APP|MicrosoftWindows.CrossDevice
+
+
+CAP|Microsoft.Wallpapers.Extended
+# Edge.Webview2.Platform se queda a proposito: Windows 11 lo usa al iniciar sesion en Xbox, Minecraft y la tienda.
+
+[executed on device: WIN-8RHR58NU1UJ (4b2d7d27-7935-4034-bc2c-b5ae9d9a5390)]
