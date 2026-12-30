@@ -1,11 +1,7 @@
-# NORA'S OS 11 — pruebas privadas
-Este repositorio es privado y contiene solo el código de construcción y las reglas de configuración necesarias para QA estática.
+# NORA OS 11 — entorno de pruebas
 
-No se suben aquí:
-- ISOs de Windows ni imágenes instalables.
-- Ejecutables compilados de NORA.
-- Contraseñas, claves de licencia ni datos personales.
+Este repositorio contiene únicamente archivos públicos y no sensibles para comprobar la infraestructura de CI.
 
-GitHub Actions ejecuta comprobaciones estáticas en un runner Windows: sintaxis PowerShell, edición Pro, formato y duplicados de reglas, conservación de componentes y presencia de comprobaciones críticas.
+El código del constructor, las reglas internas de configuración, las imágenes ISO, los ejecutables y los datos privados del proyecto no se publican aquí.
 
-**Límite:** estas pruebas no equivalen a una instalación interactiva. Mouse/teclado, UEFI, particiones, drivers reales, Wi-Fi, Bluetooth, audio, GPU, Windows Update, recuperación y rendimiento deben validarse después en una VM descartable.
+Estado de las pruebas: la ejecución de GitHub Actions está en diagnóstico. No se declara validada la instalación ni la compatibilidad del sistema hasta completar pruebas en máquinas virtuales y hardware real.
