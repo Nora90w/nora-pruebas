@@ -1,8 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$constructor = Join-Path $root 'constructor\construir.ps1'
-$registry = Join-Path $root 'constructor\datos\registro.txt'
-$remove = Join-Path $root 'constructor\datos\quitar.txt'
+$constructor = Join-Path (Join-Path $root 'constructor') 'construir.ps1'
+$registry = Join-Path (Join-Path (Join-Path $root 'constructor') 'datos') 'registro.txt'
+$remove = Join-Path (Join-Path (Join-Path $root 'constructor') 'datos') 'quitar.txt'
 
 function Assert-True([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw "FALLO: $Message" }
