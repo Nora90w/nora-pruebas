@@ -1,13 +1,5 @@
 name: NORA OS 11 - QA estatica
-on:
-  push:
-    paths:
-      - 'constructor/**'
-      - 'qa/**'
-      - '.github/workflows/prueba.yml'
-      - 'LEEME.md'
-  pull_request:
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
